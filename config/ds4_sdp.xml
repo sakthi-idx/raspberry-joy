@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<record>
+  <attribute id="0x0001">
+    <sequence>
+      <uuid value="0x1124"/>
+    </sequence>
+  </attribute>
+
+  <attribute id="0x0100">
+    <text value="Wireless Controller"/>
+  </attribute>
+
+  <attribute id="0x0101">
+    <text value="Sony Computer Entertainment"/>
+  </attribute>
+
+  <attribute id="0x0206">
+    <sequence>
+      <sequence>
+        <uint8 value="0x22"/>
+        <text encoding="hex"
+        value="05010905A101850175019508150025010901190129088102750895018101050109300931093209351581257F750495048102050009391500250775043895018102C0"/>
+      </sequence>
+    </sequence>
+  </attribute>
+</record>
