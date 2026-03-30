@@ -3,8 +3,11 @@ Description=DS4 Controller
 After=bluetooth.target
 
 [Service]
-ExecStart=/root/ds4-pi-controller/run.sh
+WorkingDirectory=/root/pi-controller
+ExecStart=/root/pi-controller/run.sh
 Restart=always
+RestartSec=3
+User=root
 
 [Install]
 WantedBy=multi-user.target

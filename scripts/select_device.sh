@@ -1,23 +1,16 @@
 #!/bin/bash
 
-echo "[+] Scanning Bluetooth..."
-bluetoothctl scan on &
-sleep 8
-kill $!
+echo "[+] Scanning..."
+timeout 10 bluetoothctl scan on
 
-mapfile -t devices < <(bluetoothctl devices | awk '{print $2 " " substr($0, index($0,$3))}')
+devices=$(bluetoothctl devices)
 
-for i in "${!devices[@]}"; do
-    echo "$((i+1))) ${devices[$i]}"
-done
+echo "$devices" | nl
+read -p "Select device: " num
 
-read -p "Select device: " choice
-index=$((choice-1))
+MAC=$(echo "$devices" | sed -n "${num}p" | awk '{print $2}')
 
-MAC=$(echo "${devices[$index]}" | awk '{print $1}')
+sed -i "s/TARGET_MAC = .*/TARGET_MAC = \"$MAC\"/" src/hid_report.py
+sed -i "s/PHONE_MAC=.*/PHONE_MAC=\"$MAC\"/" scripts/auto_connect.sh
 
-echo "[+] Selected: $MAC"
-
-sed -i "s/TARGET_MAC = \".*\"/TARGET_MAC = \"$MAC\"/" /root/ds4-pi-controller/src/hid_report.py
-
-echo "[+] Updated successfully!"
+echo "[+] Saved $MAC"

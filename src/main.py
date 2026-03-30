@@ -1,10 +1,18 @@
+import time
 from input_reader import find_device, read_events
 from hid_report import connect, send_report
 
-print("[+] Starting controller")
+def main():
+    print("[+] IDX Controller Starting...")
 
-connect()
-dev = find_device()
+    connect()
+    dev = find_device()
 
-for state in read_events(dev):
-    send_report(state)
+    print(f"[+] Using device: {dev.name}")
+
+    for state in read_events(dev):
+        send_report(state)
+        time.sleep(0.004)  # ~250Hz
+
+if __name__ == "__main__":
+    main()

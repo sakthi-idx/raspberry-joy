@@ -1,19 +1,50 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <record>
+
+  <!-- HID Service -->
   <attribute id="0x0001">
     <sequence>
       <uuid value="0x1124"/>
     </sequence>
   </attribute>
 
+  <!-- Protocol Descriptor -->
+  <attribute id="0x0004">
+    <sequence>
+      <sequence>
+        <uuid value="0x0100"/>
+      </sequence>
+      <sequence>
+        <uuid value="0x0011"/>
+      </sequence>
+    </sequence>
+  </attribute>
+
+  <!-- Device Name -->
   <attribute id="0x0100">
     <text value="Wireless Controller"/>
   </attribute>
 
+  <!-- Manufacturer -->
   <attribute id="0x0101">
     <text value="Sony Computer Entertainment"/>
   </attribute>
 
+  <!-- Product -->
+  <attribute id="0x0102">
+    <text value="DS4 Emulated"/>
+  </attribute>
+
+  <!-- Vendor / Product ID (VERY IMPORTANT) -->
+  <attribute id="0x0204">
+    <uint16 value="0x054c"/>
+  </attribute>
+
+  <attribute id="0x0205">
+    <uint16 value="0x05c4"/>
+  </attribute>
+
+  <!-- HID Descriptor -->
   <attribute id="0x0206">
     <sequence>
       <sequence>
@@ -23,4 +54,5 @@
       </sequence>
     </sequence>
   </attribute>
+
 </record>
